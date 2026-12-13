@@ -2,7 +2,7 @@
 using Microsoft.Playwright.NUnit;
 using System.Text.RegularExpressions;
 
-namespace PlaywrightTests;
+namespace Registo.Site.E2ETests;
 
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]

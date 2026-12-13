@@ -6,9 +6,22 @@ namespace Registo.Site.Controllers
 {
     public class HomeController : Controller
     {
+        [HttpGet]
         public IActionResult Index()
         {
-            return View();
+            return View(new RegistrationViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Index(RegistrationViewModel registration)
+        {
+            if (ModelState.IsValid)
+            {
+                return Ok("OK");
+            }
+
+            return UnprocessableEntity(ModelState);
         }
 
         public IActionResult Privacy()

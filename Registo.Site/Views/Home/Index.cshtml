@@ -1,8 +1,9 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model RegistrationViewModel
+@{
+    ViewData["Title"] = "Registo";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="col-md-8 col-lg-6 mx-auto py-4" lang="pt-PT">
+    <h1 class="mb-4">Registo</h1>
+    <partial name="_RegistrationForm" model="Model" />
+</section>
