@@ -21,7 +21,12 @@ namespace Registo.Site.Controllers
                 return Ok("OK");
             }
 
-            return UnprocessableEntity(ModelState);
+            var errors = ModelState.Values.SelectMany(entry => entry.Errors);
+            var message = errors.All(error => error.ErrorMessage == RegistrationViewModel.NifEntityTypeMismatchMessage)
+                ? RegistrationViewModel.NifEntityTypeMismatchMessage
+                : "Dados Inválidos";
+
+            return UnprocessableEntity(message);
         }
 
         public IActionResult Privacy()

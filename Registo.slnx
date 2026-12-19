@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Registo.Site.E2ETests/Registo.Site.E2ETests.csproj" />
+  <Project Path="Registo.Site/Registo.Site.csproj" />
+</Solution>

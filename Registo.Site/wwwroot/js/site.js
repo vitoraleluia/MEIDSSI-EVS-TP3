@@ -16,20 +16,9 @@ registration?.addEventListener("submit", async (event) => {
             body: new FormData(form)
         });
 
-        if (response.status === 422) {
-            const errors = await response.json();
-            const list = document.createElement("ul");
-            list.className = "mb-0";
-            for (const message of Object.values(errors).flat()) {
-                const item = document.createElement("li");
-                item.textContent = message;
-                list.append(item);
-            }
-            feedback.className = "alert alert-danger mt-3";
-            feedback.append(list);
-        } else if (response.ok) {
+        if (response.ok || response.status === 422) {
             feedback.textContent = await response.text();
-            feedback.className = "alert alert-success mt-3";
+            feedback.className = response.ok ? "alert alert-success mt-3" : "alert alert-danger mt-3";
         } else {
             throw new Error(`Registration failed (${response.status})`);
         }

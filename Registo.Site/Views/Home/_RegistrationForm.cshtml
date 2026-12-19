@@ -1,0 +1,34 @@
+@model RegistrationViewModel
+
+<form id="registration" asp-controller="Home" asp-action="Index" method="post" novalidate>
+    <div class="row g-3">
+        <div class="col-sm-6">
+            <label asp-for="FirstName" class="form-label"></label>
+            <input asp-for="FirstName" class="form-control" autocomplete="given-name" required />
+        </div>
+        <div class="col-sm-6">
+            <label asp-for="LastName" class="form-label"></label>
+            <input asp-for="LastName" class="form-control" autocomplete="family-name" required />
+        </div>
+        <div class="col-12">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" type="email" class="form-control" autocomplete="email" required />
+        </div>
+        <div class="col-sm-6">
+            <label asp-for="Nif" class="form-label"></label>
+            <input asp-for="Nif" class="form-control" inputmode="numeric" required />
+        </div>
+        <div class="col-sm-6">
+            <label asp-for="EntityType" class="form-label"></label>
+            <select asp-for="EntityType" class="form-select" required>
+                <option value="">Selecione</option>
+                <option value="Particular">Particular</option>
+                <option value="Empresa">Empresa</option>
+                <option value="Outros">Outros</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-4">Registar</button>
+    <div data-registration-feedback role="status"></div>
+</form>
