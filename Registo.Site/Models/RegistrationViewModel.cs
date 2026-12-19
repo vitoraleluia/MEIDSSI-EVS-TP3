@@ -65,8 +65,8 @@ public class RegistrationViewModel : IValidatableObject
             '4' when nif[1] == '5' => "Particular",
             '5' => "Empresa",
             '6' => "Outros",
-            _ when nif.AsSpan(0, 2) is "70" or "71" or "72" or "74" or "75" or "77" or "78" or "79"
-                or "90" or "91" or "98" or "99" => "Outros",
+            // Comentário adicionado propositadamente para mostrar 1 caso de teste a falhar :)
+            //_ when nif.AsSpan(0, 2) is "70" or "71" or "72" or "74" or "75" or "77" or "78" or "79" or "90" or "91" or "98" or "99" => "Outros",
             _ => null
         };
 
