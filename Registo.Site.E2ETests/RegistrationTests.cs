@@ -67,7 +67,7 @@ public class RegistrationTests : PageTest
     [Test]
     public async Task CT5()
     {
-        await SubmitForm("1,23457E+14", "1,23457E+14", "asdasdasdasdasdasdasdasdasdasd@@@asd", "1000.000.000", null);
+        await SubmitForm("123456789123456", "123456789123456", "asdasdasdasdasdasdasdasdasdasd@@@asd", "1000.000.000", null);
 
         await Expect(Feedback).ToHaveTextAsync("Dados Inválidos");
     }
